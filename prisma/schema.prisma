@@ -1,0 +1,72 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Admin {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Profile {
+  id              Int      @id @default(1)
+  name            String
+  role            String
+  tagline         String
+  about           String[]
+  experienceYears Float
+  email           String
+  github          String
+  linkedin        String
+  available       Boolean  @default(true)
+  updatedAt       DateTime @updatedAt
+}
+
+model Skill {
+  id    Int      @id @default(autoincrement())
+  group String
+  items String[]
+  order Int      @default(0)
+}
+
+model Service {
+  id    Int    @id @default(autoincrement())
+  title String
+  text  String
+  icon  String
+  order Int    @default(0)
+}
+
+model Project {
+  id    Int      @id @default(autoincrement())
+  title String
+  text  String
+  tags  String[]
+  link  String   @default("")
+  repo  String   @default("")
+  order Int      @default(0)
+}
+
+model Experience {
+  id     Int    @id @default(autoincrement())
+  role   String
+  org    String
+  period String
+  text   String
+  order  Int    @default(0)
+}
+
+model Message {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String
+  message   String
+  createdAt DateTime @default(now())
+}
