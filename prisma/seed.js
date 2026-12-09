@@ -4,7 +4,7 @@ import prisma from "../src/prisma.js";
 
 // ---------- Data ----------
 const profileData = {
-  name: "Your Name",
+  name: "Maurya Khushi Ramjeet",
   role: "Full Stack Developer",
   tagline:
     "I build fast, scalable web products — from polished React interfaces to payments, real-time systems and LLM-powered features.",
@@ -13,7 +13,8 @@ const profileData = {
     "I focus on payment gateways, real-time communication with Socket.IO, and AI features using LLMs and retrieval-augmented generation (RAG).",
   ],
   experienceYears: 1.3,
-  email: "you@example.com",
+  email: "mauryakhushiramjeet@gmail.com",
+  phone: "9265842202",
   github: "https://github.com/mauryakhushiramjeet",
   linkedin: "",
   available: true,

@@ -16,6 +16,7 @@ export const profile = z.object({
   about: z.array(z.string().trim().min(1)),
   experienceYears: z.number().min(0),
   email: z.string().trim().email(),
+  phone: z.string().trim().max(30).default(""),
   github: url,
   linkedin: url,
   available: z.boolean(),

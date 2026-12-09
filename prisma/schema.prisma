@@ -23,6 +23,7 @@ model Profile {
   about           String[]
   experienceYears Float
   email           String
+  phone           String   @default("")
   github          String
   linkedin        String
   available       Boolean  @default(true)
