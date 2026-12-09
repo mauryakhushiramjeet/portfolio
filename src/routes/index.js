@@ -3,6 +3,8 @@ import rateLimit from "express-rate-limit";
 import wrap from "../utils/asyncHandler.js";
 import validate from "../middleware/validate.js";
 import auth from "../middleware/auth.js";
+import upload from "../middleware/upload.js";
+import { normalizeProfileForm, cleanupUploadOnError } from "../middleware/profileForm.js";
 import * as s from "../validators/schemas.js";
 import * as pub from "../controllers/public.js";
 import * as admin from "../controllers/admin.js";
@@ -21,7 +23,10 @@ router.post("/contact", limiter(10), validate(s.contact), wrap(pub.contact));
 // Admin
 router.post("/admin/login", limiter(10), validate(s.login), wrap(admin.login));
 router.use("/admin", auth);
-router.put("/admin/profile", validate(s.profile), wrap(admin.updateProfile));
+const saveProfile = [upload, normalizeProfileForm, validate(s.profile), wrap(admin.updateProfile), cleanupUploadOnError];
+router.route("/admin/profile").post(...saveProfile).put(...saveProfile);
+router.route("/admin/profile/image").post(upload, wrap(admin.uploadProfileImage)).put(upload, wrap(admin.uploadProfileImage));
+router.delete("/admin/profile/image", wrap(admin.deleteProfileImage));
 router.get("/admin/messages", wrap(admin.messages));
 
 for (const [path, model, schema] of [

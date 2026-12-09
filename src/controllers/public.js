@@ -1,15 +1,16 @@
 import prisma from "../prisma.js";
 import ApiError from "../utils/ApiError.js";
 import ApiResponse from "../utils/ApiResponse.js";
+import { publicUrl } from "../utils/image.js";
 
 const byOrder = [{ order: "asc" }, { id: "asc" }];
 const strip = (rows) => rows.map(({ order, ...r }) => r);
 
-export const profile = async (_req, res) => {
+export const profile = async (req, res) => {
   const p = await prisma.profile.findUnique({ where: { id: 1 } });
   if (!p) throw new ApiError(404, "Profile not found");
   const { id, updatedAt, ...data } = p;
-  new ApiResponse(200, data).send(res);
+  new ApiResponse(200, { ...data, image: publicUrl(req, data.image) }).send(res);
 };
 
 export const skills = async (_req, res) => {

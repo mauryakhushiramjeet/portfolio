@@ -24,6 +24,7 @@ model Profile {
   experienceYears Float
   email           String
   phone           String   @default("")
+  image           String   @default("")
   github          String
   linkedin        String
   available       Boolean  @default(true)
